@@ -1,0 +1,296 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-canvas: #090f1d;
+  --bg-surface: #111a2e;
+  --bg-elevated: #17233b;
+  --brand-navy: #1b365d;
+  --brand-navy-light: #274b80;
+  --status-lancar: #10b981;
+  --status-padat: #f59e0b;
+  --status-macet: #ef4444;
+  --border-subtle: rgba(148, 163, 184, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(27, 54, 93, 0.42) 0%, transparent 45%),
+    radial-gradient(circle at 88% 8%, rgba(14, 165, 233, 0.08) 0%, transparent 35%),
+    linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  color: #e2e8f0;
+  margin: 0;
+  min-height: 100vh;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.command-card {
+  background: linear-gradient(180deg, rgba(23, 35, 59, 0.88) 0%, rgba(17, 26, 46, 0.96) 100%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 12px 32px -12px rgba(2, 6, 23, 0.75);
+  backdrop-filter: blur(10px);
+}
+
+.command-header {
+  background: linear-gradient(135deg, #1b365d 0%, #122542 55%, #0e1a30 100%);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  box-shadow: 0 10px 30px -10px rgba(2, 6, 23, 0.8);
+}
+
+/* Custom Toggle Switch */
+.sim-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 46px;
+  height: 24px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.sim-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.sim-slider {
+  position: absolute;
+  inset: 0;
+  background-color: #243350;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 9999px;
+  transition: all 0.22s ease;
+}
+
+.sim-slider::before {
+  content: '';
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 2px;
+  top: 2px;
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+  transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.22s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+}
+
+.sim-switch input:checked + .sim-slider {
+  background-color: #10b981;
+  border-color: #34d399;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+}
+
+.sim-switch input:checked + .sim-slider::before {
+  transform: translateX(22px);
+  background-color: #ffffff;
+}
+
+/* Leaflet Customization for Dark Command Center */
+.leaflet-container {
+  background-color: #0b1322;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Dark-slate Command Center theme for OpenStreetMap tiles without altering overlays */
+.leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(94%) saturate(75%);
+}
+
+.leaflet-control-zoom a {
+  background-color: #0f172a !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #1b365d !important;
+  color: #ffffff !important;
+}
+
+.leaflet-control-attribution {
+  background-color: rgba(15, 23, 42, 0.85) !important;
+  color: #94a3b8 !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #38bdf8 !important;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow: 0 18px 36px -8px rgba(0, 0, 0, 0.75);
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+  min-width: 230px;
+}
+
+.leaflet-popup-close-button {
+  color: #94a3b8 !important;
+  padding: 6px 8px !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #ffffff !important;
+}
+
+.custom-pin-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.conflict-pin {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s ease;
+}
+
+.conflict-pin:hover {
+  transform: scale(1.12);
+}
+
+.conflict-pin-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  opacity: 0.55;
+  animation: pinPulse 2.1s infinite ease-out;
+}
+
+@keyframes pinPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+/* CCTV Privacy Feed Overlay */
+.cctv-frame {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #16243d 0%, #0b1322 100%);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+}
+
+.cctv-scanline {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02) 0px,
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  pointer-events: none;
+}
+
+.cctv-sweep {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.55), transparent);
+  animation: sweepDown 4.5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes sweepDown {
+  0% {
+    top: -4%;
+  }
+  100% {
+    top: 104%;
+  }
+}
+
+/* Vehicle movement subtle animation inside SVG */
+@keyframes laneMoveRight {
+  0% {
+    transform: translateX(-18px);
+  }
+  100% {
+    transform: translateX(340px);
+  }
+}
+
+@keyframes laneMoveLeft {
+  0% {
+    transform: translateX(340px);
+  }
+  100% {
+    transform: translateX(-30px);
+  }
+}
+
+.veh-flow-r1 {
+  animation: laneMoveRight 8.5s linear infinite;
+}
+
+.veh-flow-r2 {
+  animation: laneMoveRight 11s linear infinite;
+  animation-delay: -4.2s;
+}
+
+.veh-flow-l1 {
+  animation: laneMoveLeft 9.5s linear infinite;
+  animation-delay: -2s;
+}
+
+.veh-flow-l2 {
+  animation: laneMoveLeft 12.5s linear infinite;
+  animation-delay: -7s;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b1220;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #283a5c;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b5380;
+}
